@@ -50,6 +50,20 @@ variable "provisionaccount_role_name" {
   type        = string
 }
 
+variable "provisioncyhyeks_policy_description" {
+  default     = "Allows sufficient permissions to provision all AWS resources required by cisagov/cyhy-eks-tf-root."
+  description = "The description to associate with the IAM policy that allows sufficient permissions to provision all AWS resources required by cisagov/cyhy-eks-tf-root."
+  nullable    = false
+  type        = string
+}
+
+variable "provisioncyhyeks_policy_name" {
+  default     = "ProvisionCyHyEKS"
+  description = "The name to assign the IAM policy that allows sufficient permissions to provision all AWS resources required by cisagov/cyhy-eks-tf-root."
+  nullable    = false
+  type        = string
+}
+
 variable "provisioncyhyroot_policy_description" {
   default     = "Allows sufficient permissions to provision all AWS resources required by cisagov/cyhy-tf-root."
   description = "The description to associate with the IAM policy that allows sufficient permissions to provision all AWS resources required by cisagov/cyhy-tf-root."
