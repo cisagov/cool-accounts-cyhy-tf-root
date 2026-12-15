@@ -88,6 +88,7 @@ data "aws_iam_policy_document" "provisioncyhyenrollment_policy_doc" {
       "eks:DisassociateAccessPolicy",
       "eks:ListAccessEntries",
       "eks:ListAssociatedAccessPolicies",
+      "eks:ListPodIdentityAssociations",
       "eks:ListTagsForResource",
       "eks:TagResource",
       "eks:UntagResource",
