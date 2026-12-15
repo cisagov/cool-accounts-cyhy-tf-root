@@ -3,16 +3,15 @@ terraform {
   # major version currently being used.  This practice will help us
   # avoid unwelcome surprises.
   required_providers {
-    # The modules used by this root module are referenced by their
-    # current HEADs, and cisagov/disable-inactive-iam-users-tf-module
-    # now requires at least version 6.21 of the Terraform AWS provider.
+    # We have verified that our code works with version 6.75 of this
+    # Terraform provider.
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 6.21"
+      version = "~> 6.7"
     }
   }
 
-  # Version 1.1 of Terraform is the first version to support the
-  # nullable key in variable definitions.
-  required_version = "~> 1.1"
+  # We require at least version 1.5 of Terraform, matching the floor
+  # used by the other COOL root modules.
+  required_version = "~> 1.5"
 }
