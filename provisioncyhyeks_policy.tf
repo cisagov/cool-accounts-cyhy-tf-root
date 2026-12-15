@@ -1,9 +1,9 @@
 # ------------------------------------------------------------------------------
 # Create the IAM policy that allows all of the permissions necessary to
-# provision the resources required by cisagov/cyhy-enrollment-tf-root.
+# provision the resources required by cisagov/cyhy-eks-tf-root.
 # ------------------------------------------------------------------------------
 
-data "aws_iam_policy_document" "provisioncyhyenrollment_policy_doc" {
+data "aws_iam_policy_document" "provisioncyhyeks_policy_doc" {
   statement {
     actions = [
       "ec2:AllocateAddress",
@@ -157,8 +157,8 @@ data "aws_iam_policy_document" "provisioncyhyenrollment_policy_doc" {
   }
 }
 
-resource "aws_iam_policy" "provisioncyhyenrollment_policy" {
-  description = var.provisioncyhyenrollment_policy_description
-  name        = var.provisioncyhyenrollment_policy_name
-  policy      = data.aws_iam_policy_document.provisioncyhyenrollment_policy_doc.json
+resource "aws_iam_policy" "provisioncyhyeks_policy" {
+  description = var.provisioncyhyeks_policy_description
+  name        = var.provisioncyhyeks_policy_name
+  policy      = data.aws_iam_policy_document.provisioncyhyeks_policy_doc.json
 }
