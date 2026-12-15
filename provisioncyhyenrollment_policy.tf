@@ -74,13 +74,20 @@ data "aws_iam_policy_document" "provisioncyhyenrollment_policy_doc" {
 
   statement {
     actions = [
+      "eks:AssociateAccessPolicy",
+      "eks:CreateAccessEntry",
       "eks:CreateCluster",
       "eks:CreatePodIdentityAssociation",
+      "eks:DeleteAccessEntry",
       "eks:DeleteCluster",
       "eks:DeletePodIdentityAssociation",
+      "eks:DescribeAccessEntry",
       "eks:DescribeCluster",
       "eks:DescribePodIdentityAssociation",
       "eks:DescribeUpdate",
+      "eks:DisassociateAccessPolicy",
+      "eks:ListAccessEntries",
+      "eks:ListAssociatedAccessPolicies",
       "eks:ListTagsForResource",
       "eks:TagResource",
       "eks:UntagResource",
