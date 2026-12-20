@@ -10,6 +10,21 @@
 data "aws_iam_policy_document" "provisioncyhyeks_policy_doc" {
   statement {
     actions = [
+      "acm:AddTagsToCertificate",
+      "acm:DeleteCertificate",
+      "acm:DescribeCertificate",
+      "acm:ListTagsForCertificate",
+      "acm:RemoveTagsFromCertificate",
+      "acm:RequestCertificate",
+    ]
+
+    resources = [
+      "*",
+    ]
+  }
+
+  statement {
+    actions = [
       "ecr:CreateRepository",
       "ecr:DeleteLifecyclePolicy",
       "ecr:DeleteRepository",
@@ -51,6 +66,20 @@ data "aws_iam_policy_document" "provisioncyhyeks_policy_doc" {
       "eks:UpdateClusterConfig",
       "eks:UpdateClusterVersion",
       "eks:UpdatePodIdentityAssociation",
+    ]
+
+    resources = [
+      "*",
+    ]
+  }
+
+  # Read-only: the root module only looks up the load balancer that the
+  # in-cluster Ingress controller created, so that DNS records can point
+  # at it.
+  statement {
+    actions = [
+      "elasticloadbalancing:DescribeLoadBalancers",
+      "elasticloadbalancing:DescribeTags",
     ]
 
     resources = [
