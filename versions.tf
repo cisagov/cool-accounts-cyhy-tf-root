@@ -3,7 +3,7 @@ terraform {
   # major version currently being used.  This practice will help us
   # avoid unwelcome surprises.
   required_providers {
-    # We have verified that our code works with version 6.75 of this
+    # We have verified that our code works with version 6.7 of this
     # Terraform provider.
     aws = {
       source  = "hashicorp/aws"
@@ -11,7 +11,7 @@ terraform {
     }
   }
 
-  # We require at least version 1.5 of Terraform, matching the floor
-  # used by the other COOL root modules.
-  required_version = "~> 1.5"
+  # Version 1.1 of Terraform is the first version to support the
+  # nullable key in variable definitions.
+  required_version = "~> 1.1"
 }
