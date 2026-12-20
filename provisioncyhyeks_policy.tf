@@ -3,55 +3,11 @@
 # provision the resources required by cisagov/cyhy-eks-tf-root.
 # ------------------------------------------------------------------------------
 
+# EC2 (VPC/subnet/etc.) permissions are deliberately absent: the
+# ProvisionAccount role already carries them via
+# provisioncyhyroot_policy.tf. IAM permissions are likewise covered by
+# the IAMFullAccess policy that the provisionaccount module attaches.
 data "aws_iam_policy_document" "provisioncyhyeks_policy_doc" {
-  statement {
-    actions = [
-      "ec2:AllocateAddress",
-      "ec2:AssociateRouteTable",
-      "ec2:AttachInternetGateway",
-      "ec2:AuthorizeSecurityGroupEgress",
-      "ec2:AuthorizeSecurityGroupIngress",
-      "ec2:CreateInternetGateway",
-      "ec2:CreateNatGateway",
-      "ec2:CreateNetworkAcl",
-      "ec2:CreateNetworkAclEntry",
-      "ec2:CreateRoute",
-      "ec2:CreateRouteTable",
-      "ec2:CreateSecurityGroup",
-      "ec2:CreateSubnet",
-      "ec2:CreateTags",
-      "ec2:CreateVpc",
-      "ec2:DeleteInternetGateway",
-      "ec2:DeleteNatGateway",
-      "ec2:DeleteNetworkAcl",
-      "ec2:DeleteNetworkAclEntry",
-      "ec2:DeleteRoute",
-      "ec2:DeleteRouteTable",
-      "ec2:DeleteSecurityGroup",
-      "ec2:DeleteSubnet",
-      "ec2:DeleteTags",
-      "ec2:DeleteVpc",
-      "ec2:Describe*",
-      "ec2:DetachInternetGateway",
-      "ec2:DisassociateAddress",
-      "ec2:DisassociateRouteTable",
-      "ec2:DisassociateVpcCidrBlock",
-      "ec2:ModifySubnetAttribute",
-      "ec2:ModifyVpcAttribute",
-      "ec2:ReleaseAddress",
-      "ec2:ReplaceNetworkAclAssociation",
-      "ec2:ReplaceNetworkAclEntry",
-      "ec2:ReplaceRoute",
-      "ec2:ReplaceRouteTableAssociation",
-      "ec2:RevokeSecurityGroupEgress",
-      "ec2:RevokeSecurityGroupIngress",
-    ]
-
-    resources = [
-      "*",
-    ]
-  }
-
   statement {
     actions = [
       "ecr:CreateRepository",
@@ -95,37 +51,6 @@ data "aws_iam_policy_document" "provisioncyhyeks_policy_doc" {
       "eks:UpdateClusterConfig",
       "eks:UpdateClusterVersion",
       "eks:UpdatePodIdentityAssociation",
-    ]
-
-    resources = [
-      "*",
-    ]
-  }
-
-  statement {
-    actions = [
-      "iam:AttachRolePolicy",
-      "iam:CreateOpenIDConnectProvider",
-      "iam:CreateRole",
-      "iam:CreateServiceLinkedRole",
-      "iam:DeleteOpenIDConnectProvider",
-      "iam:DeleteRole",
-      "iam:DeleteRolePolicy",
-      "iam:DetachRolePolicy",
-      "iam:GetOpenIDConnectProvider",
-      "iam:GetRole",
-      "iam:GetRolePolicy",
-      "iam:ListAttachedRolePolicies",
-      "iam:ListInstanceProfilesForRole",
-      "iam:ListRolePolicies",
-      "iam:PassRole",
-      "iam:PutRolePolicy",
-      "iam:TagOpenIDConnectProvider",
-      "iam:TagRole",
-      "iam:UntagOpenIDConnectProvider",
-      "iam:UntagRole",
-      "iam:UpdateAssumeRolePolicy",
-      "iam:UpdateOpenIDConnectProviderThumbprint",
     ]
 
     resources = [
