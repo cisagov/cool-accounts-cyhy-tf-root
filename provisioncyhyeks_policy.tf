@@ -135,6 +135,22 @@ data "aws_iam_policy_document" "provisioncyhyeks_policy_doc" {
 
   statement {
     actions = [
+      "wafv2:CreateWebACL",
+      "wafv2:DeleteWebACL",
+      "wafv2:GetWebACL",
+      "wafv2:ListTagsForResource",
+      "wafv2:TagResource",
+      "wafv2:UntagResource",
+      "wafv2:UpdateWebACL",
+    ]
+
+    resources = [
+      "*",
+    ]
+  }
+
+  statement {
+    actions = [
       "kms:CreateAlias",
       "kms:CreateKey",
       "kms:DeleteAlias",
