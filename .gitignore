@@ -11,4 +11,6 @@ __pycache__
 .terraform
 terraform.tfstate
 terraform.tfstate.backup
+# Terraform plan files can embed sensitive variable values.
+*.tfplan
 *.tfvars
