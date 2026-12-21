@@ -78,6 +78,7 @@ data "aws_iam_policy_document" "provisioncyhyeks_policy_doc" {
   # at it.
   statement {
     actions = [
+      "elasticloadbalancing:DescribeLoadBalancerAttributes",
       "elasticloadbalancing:DescribeLoadBalancers",
       "elasticloadbalancing:DescribeTags",
     ]
